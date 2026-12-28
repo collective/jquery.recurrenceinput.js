@@ -7,6 +7,10 @@ Changelog
 
 Fixes:
 
+- Preserve additional days when a weekly rule starts with the weekday
+  or Monday/Friday template (#31).
+  [horror894]
+
 - Make this a npm package.
   [thet]
 

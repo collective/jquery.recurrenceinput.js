@@ -109,6 +109,33 @@ test("Weekly recurrence with days and end", function () {
 
 });
 
+test("Weekly rules keep days beyond the weekday template", function () {
+    expect(3);
+    var rrule = "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA;COUNT=8";
+    var input = $("textarea[name=repeat]").recurrenceinput();
+
+    $("textarea[name=repeat]").val(rrule);
+    $('.repeatfield button[name=riedit]').click();
+    ok(input.form.find('select[name=rirtemplate]').val() === 'weekly');
+    ok(input.form.find('input[name=riweeklyweekdaysSA]').attr('checked'));
+
+    input.form.find('.risavebutton').click();
+    ok($("textarea[name=repeat]").val() === rrule);
+});
+
+test("Weekdays with a count still use the weekday template", function () {
+    expect(2);
+    var rrule = "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;COUNT=8";
+    var input = $("textarea[name=repeat]").recurrenceinput();
+
+    $("textarea[name=repeat]").val(rrule);
+    $('.repeatfield button[name=riedit]').click();
+    ok(input.form.find('select[name=rirtemplate]').val() === 'weekdays');
+
+    input.form.find('.risavebutton').click();
+    ok($("textarea[name=repeat]").val() === rrule);
+});
+
 test("Bimonthly recurrence by month day", function () {
     expect(5);
 
