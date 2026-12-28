@@ -924,7 +924,9 @@
             for (i in conf.rtemplate) {
                 if (conf.rtemplate.hasOwnProperty(i)) {
                     rtemplate = conf.rtemplate[i];
-                    if (form.ical.RRULE.indexOf(rtemplate.rrule) === 0) {
+                    // A template must end at a rule part boundary, not inside a BYDAY list.
+                    if (form.ical.RRULE === rtemplate.rrule ||
+                            form.ical.RRULE.indexOf(rtemplate.rrule + ';') === 0) {
                         if (form.ical.RRULE.length > match.length) {
                             // This is the best match so far
                             match = form.ical.RRULE;
